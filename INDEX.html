@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>¡Feliz Cumpleaños, Mi Amor!</title>
+
+  <!-- Fuentes: elegante y legible -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ------------------------------------------------------------
+       Paleta y reset ligero
+       ------------------------------------------------------------ */
+    :root{
+      --rosa-flor: #FFB7C5;
+      --crema: #FFFDD0;
+      --blanco: #FFFFFF;
+      --acento: #E6C7C2; /* rosa-dorado suave */
+      --texto: #5B3A3A;
+      --fondo: linear-gradient(180deg, #fffaf6 0%, #fff6f8 50%, #fffafc 100%);
+      --card-bg: rgba(255,255,255,0.85);
+      --glass: rgba(255,255,255,0.65);
+      --max-width: 980px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Noto Sans JP", "Lora", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:var(--texto);
+      background: var(--fondo);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    /* Contenedor principal centrado y con respiración */
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,250,250,0.7));
+      border-radius:24px;
+      box-shadow: 0 10px 30px rgba(90,60,60,0.12);
+      overflow:hidden;
+      position:relative;
+      padding:36px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Encabezado: tipografía cursiva elegante */
+    header{
+      text-align:center;
+      margin-bottom:18px;
+    }
+    h1{
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(34px, 6vw, 56px);
+      color: #853a4a;
+      margin:0;
+      letter-spacing:0.6px;
+      transform: translateY(6px);
+      opacity:0;
+      animation: fadeInUp 900ms ease forwards;
+    }
+    h2.subtitle{
+      font-family: "Lora", serif;
+      font-size: clamp(14px, 2.2vw, 18px);
+      margin:8px 0 0;
+      color:#7a4f52;
+      opacity:0;
+      animation: fadeInUp 900ms ease 200ms forwards;
+    }
+
+    @keyframes fadeInUp{
+      from{opacity:0; transform: translateY(12px)}
+      to{opacity:1; transform: translateY(0)}
+    }
+
+    /* Layout responsive con grid */
+    .main-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:22px;
+      margin-top:26px;
+    }
+    @media(min-width:880px){
+      .main-grid{ grid-template-columns: 1fr 380px; align-items:start; }
+    }
+
+    /* Carta de amor */
+    .letter{
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.9));
+      border-radius:16px;
+      padding:20px;
+      box-shadow: 0 6px 18px rgba(120,90,90,0.06);
+      line-height:1.6;
+      font-size:18px;
+      position:relative;
+      border: 1px solid rgba(230,199,194,0.45);
+    }
+    .letter .quote{
+      display:block;
+      font-style:italic;
+      color:#6b4242;
+    }
+    .letter .firma{
+      margin-top:14px;
+      text-align:right;
+      font-weight:700;
+      color:#8a4f52;
+    }
+
+    /* Sección lateral / tarjetas */
+    aside{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    /* Poema - botones */
+    .poem-card{
+      background: var(--card-bg);
+      border-radius:12px;
+      padding:16px;
+      text-align:center;
+      border: 1px solid rgba(230,199,194,0.55);
+    }
+    .poem-title{
+      font-family:"Lora", serif;
+      font-size:18px;
+      margin-bottom:10px;
+    }
+    .poem-buttons{
+      display:flex;
+      gap:8px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .btn-poema{
+      background: linear-gradient(180deg, var(--rosa-flor), var(--acento));
+      color: #5b2f33;
+      border: none;
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 6px 14px rgba(230,190,190,0.18);
+      transition: transform .18s ease, box-shadow .18s ease;
+      font-family: "Lora", serif;
+    }
+    .btn-poema:hover{ transform: translateY(-3px); box-shadow: 0 12px 22px rgba(230,190,190,0.22); }
+
+    /* Cosas que amo - estilo 'petalos' */
+    .reasons{
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,250,250,0.95));
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(230,199,194,0.45);
+    }
+    .reasons h3{ margin:0 0 8px; font-family:"Lora", serif; color:#7c4346 }
+    .petal-list{
+      display:flex;
+      gap:10px;
+      flex-direction:column;
+      margin:8px 0 0;
+    }
+    .petal{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,250,250,0.95));
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(240,220,220,0.5);
+      box-shadow: 0 6px 10px rgba(200,160,160,0.05);
+    }
+    .petal .icon{
+      font-size:20px;
+    }
+    .petal p{ margin:0; font-size:15px; color:#5a383a }
+
+    /* Modal overlay para poemas */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: rgba(15,10,12,0.35);
+      visibility:hidden;
+      opacity:0;
+      transition: opacity .25s ease, visibility .25s ease;
+      z-index:1200;
+      padding:20px;
+    }
+    .modal-backdrop.show{
+      visibility:visible;
+      opacity:1;
+    }
+    .modal{
+      width:100%;
+      max-width:620px;
+      background: linear-gradient(180deg, #fff, #fff8f9);
+      border-radius:14px;
+      padding:22px;
+      box-shadow: 0 18px 50px rgba(50,20,20,0.35);
+      border: 1px solid rgba(230,199,194,0.7);
+      transform: translateY(12px);
+      transition: transform .28s cubic-bezier(.2,.9,.3,1);
+      position:relative;
+    }
+    .modal-backdrop.show .modal{ transform: translateY(0); }
+    .modal h4{
+      margin:0 0 10px;
+      font-family:"Great Vibes", cursive;
+      color:#803842;
+      font-size:30px;
+    }
+    .modal .poem-text{
+      font-size:18px;
+      line-height:1.6;
+      color:#5b3a3a;
+      white-space:pre-line;
+    }
+    .close-modal{
+      position:absolute;
+      right:12px;
+      top:10px;
+      background:transparent;
+      border:none;
+      font-size:16px;
+      cursor:pointer;
+      color:#6b3f3f;
+      padding:6px 8px;
+    }
+
+    /* Sutilezas decorativas - borde superior con ilustración ligera (SVG inline) */
+    .header-deco{
+      position:absolute;
+      left:0;
+      top:0;
+      width:100%;
+      height:120px;
+      pointer-events:none;
+      background-image: radial-gradient(circle at 15% 10%, rgba(255,183,197,0.22) 0 80px, transparent 81px),
+                        radial-gradient(circle at 85% 35%, rgba(230,199,194,0.14) 0 60px, transparent 61px);
+      mix-blend-mode: screen;
+      opacity:0.9;
+    }
+
+    /* Pequeña firma en el footer */
+    footer{
+      margin-top:18px;
+      text-align:center;
+      font-size:13px;
+      color:#8b5b5b;
+    }
+
+    /* Petals animation layer (absolute, under content) */
+    .petal-layer{
+      pointer-events:none;
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+      z-index:2;
+    }
+    .petal-el{
+      position:absolute;
+      font-size:20px;
+      transform-origin:center;
+      opacity:0.95;
+      filter: drop-shadow(0 6px 8px rgba(160,110,110,0.12));
+      will-change: transform, opacity;
+    }
+
+    /* ajustes de accesibilidad y foco */
+    .btn-poema:focus, .close-modal:focus { outline: 3px solid rgba(230,185,185,0.45); outline-offset:3px; border-radius:8px; }
+
+  </style>
+</head>
+<body>
+
+  <div class="wrap" role="main" aria-labelledby="title">
+    <div class="header-deco" aria-hidden="true"></div>
+
+    <!-- Capa de pétalos animados: será llenada desde JavaScript -->
+    <div class="petal-layer" aria-hidden="true"></div>
+
+    <header>
+      <h1 id="title">¡Feliz Cumpleaños, Mi Amor!</h1>
+      <h2 class="subtitle">Para la dueña de mi corazón y mis sonrisas.</h2>
+    </header>
+
+    <div class="main-grid">
+      <!-- Carta principal -->
+      <section class="letter" aria-labelledby="carta-title">
+        <h3 id="carta-title" style="margin-top:0; font-family:'Lora', serif; color:#7b4446;">Una carta para ti</h3>
+
+        <!-- Texto solicitado (con [Tu Nombre] como placeholder) -->
+        <p class="quote">
+          "Mi vida, en tu día especial, quiero que sepas que eres mi universo entero. Cada día a tu lado es un regalo, una aventura que no quiero que termine jamás. Eres la melodía que le da sentido a mi vida y la luz que ilumina mis días más oscuros. Gracias por ser tú, por tu magia, tu sonrisa y por cada momento que compartimos. ¡Te amo más de lo que las palabras pueden expresar! Con todo mi amor, Harou."
+        </p>
+
+        <div style="margin-top:12px; display:flex; gap:10px; align-items:center; justify-content:flex-start;">
+          <!-- Pequeños adornos -->
+          <span style="font-size:20px;">🌸</span>
+          <span style="font-size:20px;">✨</span>
+          <span style="font-size:20px;">🕊️</span>
+        </div>
+
+        <p class="firma">Con todo mi amor, <span style="font-style:italic">Harou</span></p>
+      </section>
+
+      <!-- Área lateral con poemas y razones -->
+      <aside>
+        <!-- Poemas: botones que abren modal -->
+        <div class="poem-card" aria-labelledby="poema-title">
+          <div class="poem-title" id="poema-title">Un Poema Para Ti</div>
+          <div class="poem-buttons" role="toolbar" aria-label="Poemas">
+            <button class="btn-poema" data-poem="1" aria-controls="modal" aria-expanded="false">Tu Mirada</button>
+            <button class="btn-poema" data-poem="2" aria-controls="modal" aria-expanded="false">Nuestro Refugio</button>
+            <button class="btn-poema" data-poem="3" aria-controls="modal" aria-expanded="false">Eres Arte</button>
+          </div>
+        </div>
+
+        <!-- Cosas que amo -->
+        <div class="reasons" aria-labelledby="reasons-title">
+          <h3 id="reasons-title">Cosas Que Amo de Ti</h3>
+          <div class="petal-list" role="list">
+            <div class="petal" role="listitem"><div class="icon">🌸</div><p>Tu risa que ilumina cualquier lugar.</p></div>
+            <div class="petal" role="listitem"><div class="icon">💫</div><p>Su sentido del humor y cómo me hace reír.</p></div>
+            <div class="petal" role="listitem"><div class="icon">🫶</div><p>Tu increíble fuerza y tu gran corazón.</p></div>
+            <div class="petal" role="listitem"><div class="icon">🌍</div><p>La manera en que me motivas a ser mejor.</p></div>
+          </div>
+        </div>
+
+        <!-- Pequeña nota decorativa -->
+        <div style="text-align:center; font-size:13px; color:#8a5b5b;">Un día mágico, hecho a mano con cariño 💖</div>
+      </aside>
+    </div>
+
+    <footer>
+      <small>Diseñado con ternura y un toque japonés • 🌸 con amor Harou</small>
+    </footer>
+  </div>
+
+  <!-- Modal (único elemento del DOM que reutilizamos) -->
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document" tabindex="-1" aria-labelledby="modal-title">
+      <button class="close-modal" aria-label="Cerrar ventana">✕</button>
+      <h4 id="modal-title">Título del poema</h4>
+      <div class="poem-text" id="modal-body">
+        <!-- Texto del poema (rellenado por JS) -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*
+      ------------------------------------------------------------
+      Lógica JavaScript para:
+       - abrir/cerrar modal con los poemas
+       - animación de pétalos que caen
+       - accesibilidad básica (focus trap ligero)
+      ------------------------------------------------------------
+    */
+
+    // Poemas (textos proporcionados — ya en español)
+    const POEMAS = {
+      1: {
+        title: 'Tu Mirada',
+        text: `En el lienzo de mi memoria,
+tu mirada es el sol que brilla,
+un faro de tierna gloria,
+la más hermosa maravilla.`
+      },
+      2: {
+        title: 'Nuestro Refugio',
+        text: `Contigo, el tiempo se detiene,
+y en tus brazos encuentro paz,
+nuestro amor es el bien que viene,
+un refugio cálido y veraz.`
+      },
+      3: {
+        title: 'Eres Arte',
+        text: `Si el amor fuera un lienzo,
+tú serías la obra maestra,
+el más puro y bello comienzo,
+la emoción que mi alma secuestra.`
+      }
+    };
+
+    // Referencias DOM
+    const backdrop = document.getElementById('modal-backdrop');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const closeBtn = document.querySelector('.close-modal');
+    const poemButtons = document.querySelectorAll('.btn-poema');
+
+    // Abrir modal con poema seleccionado
+    function openModal(poemId, openerButton) {
+      const poem = POEMAS[poemId];
+      if(!poem) return;
+      modalTitle.textContent = poem.title;
+      modalBody.textContent = poem.text;
+      backdrop.classList.add('show');
+      backdrop.setAttribute('aria-hidden', 'false');
+      // marcar como expandido (accesibilidad)
+      if (openerButton) openerButton.setAttribute('aria-expanded','true');
+      // focus al modal para accesibilidad
+      const modal = backdrop.querySelector('.modal');
+      modal.focus();
+      // recordar el botón que abrió el modal para devolver foco al cerrar
+      backdrop._lastOpener = openerButton || null;
+      // prevent body scroll (simple)
+      document.body.style.overflow = 'hidden';
+    }
+
+    // Cerrar modal
+    function closeModal() {
+      backdrop.classList.remove('show');
+      backdrop.setAttribute('aria-hidden','true');
+      // devolver foco si es posible
+      const opener = backdrop._lastOpener;
+      if (opener){
+        opener.setAttribute('aria-expanded','false');
+        opener.focus();
+      }
+      document.body.style.overflow = '';
+    }
+
+    // Eventos: botones de poema
+    poemButtons.forEach(btn => {
+      btn.addEventListener('click', (e)=>{
+        const id = btn.getAttribute('data-poem');
+        openModal(id, btn);
+      });
+    });
+
+    // cerrar con botón X
+    closeBtn.addEventListener('click', closeModal);
+
+    // cerrar al hacer click fuera del modal (en el backdrop)
+    backdrop.addEventListener('click', (e)=>{
+      if(e.target === backdrop) closeModal();
+    });
+
+    // cerrar con Esc
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape' && backdrop.classList.contains('show')) {
+        closeModal();
+      }
+    });
+
+    /*
+      ------------------------------------------------------------
+      Animación de pétalos que caen (creada con JS para que sea ligera)
+      Cada pétalo es un elemento con emoji 🌸 (puedes cambiarlo a SVG si prefieres)
+      ------------------------------------------------------------
+    */
+    const petalLayer = document.querySelector('.petal-layer');
+
+    function crearPetalo() {
+      const el = document.createElement('div');
+      el.className = 'petal-el';
+      el.innerText = '🌸';
+      // tamaño aleatorio
+      const size = (Math.random() * 18) + 14; // 14px - 32px
+      el.style.fontSize = size + 'px';
+      // posición horizontal inicial (porcentaje)
+      const left = Math.random() * 100;
+      el.style.left = left + '%';
+      // rotación inicial
+      const rot = (Math.random() * 360) - 180;
+      el.style.transform = `rotate(${rot}deg)`;
+      // duración y delay
+      const dur = (Math.random() * 8) + 8; // 8s - 16s
+      const delay = Math.random() * 4; // hasta 4s
+      // animación via keyframes definidas por JS: translateY desde -10% hasta 110%
+      el.animate([
+        { transform: `translateY(-10vh) rotate(${rot}deg)`, opacity: 0 },
+        { transform: `translateY(30vh) rotate(${rot+40}deg)`, opacity: 0.95 },
+        { transform: `translateY(110vh) rotate(${rot+80}deg)`, opacity: 0 }
+      ], {
+        duration: dur * 1000,
+        iterations: 1,
+        easing: 'linear',
+        delay: delay * 1000
+      });
+
+      // animación horizontal oscilante (CSS variable emulada)
+      const horiz = (Math.random() * 80) - 40; // desplazamiento x en px
+      el.style.transition = `transform ${dur}s linear ${delay}s`;
+      // posicion vertical inicial (empezamos arriba de la pantalla)
+      el.style.top = '-8vh';
+
+      // añadir al árbol DOM
+      petalLayer.appendChild(el);
+
+      // remover cuando termine (con margen)
+      setTimeout(()=> {
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      }, (delay + dur + 0.6) * 1000);
+    }
+
+    // Lanza pétalos periódicamente
+    let petalInterval = setInterval(()=> {
+      // crear entre 1 y 3 pétalos cada intervalo
+      const count = Math.random() > 0.6 ? 2 : 1;
+      for(let i=0;i<count;i++) crearPetalo();
+    }, 800);
+
+    // Pausar la lluvia de pétalos si la pestaña no está visible (ahorrar recursos)
+    document.addEventListener('visibilitychange', ()=>{
+      if(document.hidden){
+        clearInterval(petalInterval);
+      } else {
+        petalInterval = setInterval(()=> {
+          const count = Math.random() > 0.6 ? 2 : 1;
+          for(let i=0;i<count;i++) crearPetalo();
+        }, 800);
+      }
+    });
+
+
+    /*
+      Nota:
+      - Puedes ajustar la densidad de pétalos cambiando el intervalo o el número por ciclo.
+      - Si prefieres pétalos SVG, reemplaza el emoji por un SVG inyectado y ajusta tamaños.
+    */
+
+  </script>
+</body>
+</html>
+
